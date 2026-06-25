@@ -3,20 +3,18 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>interactive-coding · Polis pipeline</title>
+<title>interactive-coding — how to use</title>
 <style>
   :root {
     --bg: #0d1117;
     --panel: #161b22;
+    --panel2: #1c2333;
     --border: #30363d;
     --text: #e6edf3;
     --muted: #8b949e;
-    --plan: #5319E7;
-    --spec: #1D76DB;
-    --code: #0E8A16;
-    --gate: #FBCA04;
-    --error: #B60205;
-    --warn: #D93F0B;
+    --accent: #58a6ff;
+    --accent2: #3fb950;
+    --kbd: #21262d;
   }
   * { box-sizing: border-box; }
   body {
@@ -24,144 +22,159 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
-    line-height: 1.55;
+    line-height: 1.6;
   }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
-  header { border-bottom: 1px solid var(--border); padding-bottom: 2rem; margin-bottom: 3rem; }
-  h1 { font-size: 2.4rem; margin: 0 0 .4rem; letter-spacing: -.02em; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+  header { border-bottom: 1px solid var(--border); padding-bottom: 2.2rem; margin-bottom: 3rem; }
+  h1 { font-size: 2.5rem; margin: 0 0 .5rem; letter-spacing: -.02em; }
   h1 .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-  .tagline { color: var(--muted); font-size: 1.1rem; margin: 0; max-width: 60ch; }
-  .links { margin-top: 1.4rem; display: flex; gap: .75rem; flex-wrap: wrap; }
+  .tagline { color: var(--muted); font-size: 1.15rem; margin: 0; max-width: 62ch; }
+  .links { margin-top: 1.5rem; display: flex; gap: .75rem; flex-wrap: wrap; }
   .links a {
     color: var(--text); text-decoration: none; font-size: .9rem;
-    border: 1px solid var(--border); border-radius: 6px; padding: .4rem .8rem;
-    background: var(--panel); transition: border-color .15s;
+    border: 1px solid var(--border); border-radius: 6px; padding: .45rem .85rem;
+    background: var(--panel); transition: border-color .15s, color .15s;
   }
-  .links a:hover { border-color: var(--muted); }
-  h2 { font-size: 1.4rem; margin: 3rem 0 1.2rem; letter-spacing: -.01em; }
-  .sub { color: var(--muted); margin: -.6rem 0 1.6rem; }
+  .links a:hover { border-color: var(--accent); color: var(--accent); }
 
-  .pipeline { display: flex; flex-direction: column; gap: 1rem; }
-  .stage {
-    border: 1px solid var(--border); border-left: 4px solid var(--accent, var(--border));
-    border-radius: 10px; background: var(--panel); padding: 1.2rem 1.4rem;
+  h2 {
+    font-size: 1.5rem; margin: 3.2rem 0 1.2rem; letter-spacing: -.01em;
+    display: flex; align-items: baseline; gap: .6rem;
   }
-  .stage h3 { margin: 0 0 .2rem; font-size: 1.1rem; display: flex; align-items: center; gap: .6rem; }
-  .step-no {
-    font-size: .7rem; color: var(--bg); background: var(--accent);
-    border-radius: 999px; width: 1.5rem; height: 1.5rem;
-    display: inline-flex; align-items: center; justify-content: center; font-weight: 700;
+  h2 .n {
+    font-family: ui-monospace, monospace; font-size: 1rem; color: var(--accent);
+    border: 1px solid var(--border); border-radius: 6px; padding: .1rem .55rem; background: var(--panel);
   }
-  .stage p { margin: .2rem 0 .9rem; color: var(--muted); font-size: .95rem; }
-  .labels { display: flex; gap: .5rem; flex-wrap: wrap; }
-  .label {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: .82rem; padding: .25rem .6rem; border-radius: 999px;
-    color: #fff; font-weight: 600; white-space: nowrap;
-  }
-  .gate {
-    text-align: center; color: var(--muted); font-size: .85rem;
-    padding: .3rem 0;
-  }
-  .gate .pill {
-    display: inline-block; font-family: ui-monospace, monospace; font-size: .8rem;
-    background: var(--gate); color: #1b1b1b; padding: .22rem .6rem;
-    border-radius: 999px; font-weight: 600; margin: 0 .25rem;
-  }
-  .arrow { text-align: center; color: var(--border); font-size: 1.3rem; line-height: 1; }
+  .sub { color: var(--muted); margin: -.4rem 0 1.4rem; max-width: 64ch; }
 
-  .status-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 1rem; }
-  .status-card { border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.2rem; background: var(--panel); }
-  .status-card .label { margin-bottom: .5rem; }
-  .status-card p { margin: 0; color: var(--muted); font-size: .9rem; }
+  pre {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    padding: 1.1rem 1.3rem; overflow-x: auto; font-size: .92rem; line-height: 1.7;
+  }
+  pre, code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  pre .c { color: var(--muted); }
+  code.inline { background: var(--kbd); padding: .12rem .4rem; border-radius: 4px; font-size: .88em; }
+  a { color: var(--accent); }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap: 1rem; }
+  .card {
+    border: 1px solid var(--border); border-radius: 12px; background: var(--panel);
+    padding: 1.2rem 1.35rem;
+  }
+  .card h3 { margin: 0 0 .4rem; font-size: 1.05rem; }
+  .card p { margin: 0; color: var(--muted); font-size: .92rem; }
+  kbd {
+    font-family: ui-monospace, monospace; font-size: .8rem; background: var(--kbd);
+    border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 5px;
+    padding: .1rem .4rem; color: var(--text);
+  }
+
+  .examples { display: flex; flex-direction: column; gap: .7rem; }
+  .ex {
+    background: var(--panel2); border: 1px solid var(--border); border-left: 3px solid var(--accent2);
+    border-radius: 8px; padding: .7rem 1rem; font-size: .95rem;
+  }
+  .ex .q { font-family: ui-monospace, monospace; color: var(--text); }
+  .ex .a { color: var(--muted); font-size: .88rem; margin-top: .2rem; }
+
+  .note {
+    background: rgba(88,166,255,.08); border: 1px solid rgba(88,166,255,.3);
+    border-radius: 10px; padding: 1rem 1.3rem; color: var(--text); font-size: .95rem;
+  }
+  .note strong { color: var(--accent); }
 
   footer { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .85rem; }
-  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: #21262d; padding: .1rem .35rem; border-radius: 4px; font-size: .88em; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <h1><span class="mono">interactive-coding</span></h1>
-    <p class="tagline">An interactive graph-canvas coding co-pilot — built by an issue-driven,
-      human-in-the-loop <strong>Polis</strong> agent pipeline. This page visualizes how an
-      idea travels from a labeled issue to a merged pull request.</p>
+    <p class="tagline">A graph-canvas coding co-pilot. Sketch your system as nodes and
+      edges on a canvas, then ask an AI to reshape it in plain English — changes apply
+      to the canvas live.</p>
     <div class="links">
-      <a href="docs/overview.md">Overview / README</a>
-      <a href="https://github.com/AnissL93/interactive-coding">Main repository</a>
-      <a href="https://github.com/AnissL93/Polis">Polis</a>
+      <a href="docs/overview.md">Full README</a>
+      <a href="https://github.com/AnissL93/interactive-coding">Source code</a>
     </div>
   </header>
 
-  <h2>The pipeline</h2>
-  <p class="sub">Add a label to an issue or PR to advance it. Each agent stage ends at a
-    human-review gate before the next begins.</p>
+  <h2><span class="n">1</span> Run it locally</h2>
+  <p class="sub">A small monorepo: a Vite + React frontend (port 5173) and an Express +
+    SQLite backend (port 3001). You need Node.js installed.</p>
+  <pre><span class="c"># install root + frontend + backend dependencies</span>
+npm run install:all
 
-  <div class="pipeline">
-    <div class="stage" style="--accent: var(--plan);">
-      <h3><span class="step-no">1</span> Plan</h3>
-      <p>Write an architecture doc, then materialize the approved breakdown into issues.</p>
-      <div class="labels">
-        <span class="label" style="background: var(--plan);">agent:arch</span>
-        <span class="label" style="background: var(--plan);">agent:rearch</span>
-        <span class="label" style="background: var(--plan);">agent:decompose</span>
-      </div>
+<span class="c"># only needed for the AI chat — drawing &amp; saving work without it</span>
+export ANTHROPIC_API_KEY=sk-...
+
+<span class="c"># start both servers</span>
+npm run dev</pre>
+  <p class="sub">Then open <a href="http://localhost:5173">http://localhost:5173</a>.
+    The canvas auto-loads your most recent session.</p>
+
+  <h2><span class="n">2</span> Build the graph by hand</h2>
+  <p class="sub">The toolbar and canvas give you full manual control — no API key required.</p>
+  <div class="cards">
+    <div class="card">
+      <h3>Add a node</h3>
+      <p>Click <strong>Add node</strong> in the toolbar. A “New Node” drops onto the canvas.</p>
     </div>
-
-    <div class="gate"><span class="pill">arch-review</span> — human reviews the architecture doc</div>
-    <div class="arrow">▼</div>
-
-    <div class="stage" style="--accent: var(--spec);">
-      <h3><span class="step-no">2</span> Spec</h3>
-      <p>Write — or revise from comments — the spec for a single issue.</p>
-      <div class="labels">
-        <span class="label" style="background: var(--spec);">agent:spec</span>
-        <span class="label" style="background: var(--spec);">agent:respec</span>
-      </div>
+    <div class="card">
+      <h3>Connect nodes</h3>
+      <p>Drag from the handle on one node to another to draw an edge between them.</p>
     </div>
-
-    <div class="gate"><span class="pill">spec-review</span> — human reviews the spec</div>
-    <div class="arrow">▼</div>
-
-    <div class="stage" style="--accent: var(--code);">
-      <h3><span class="step-no">3</span> Code</h3>
-      <p>Implement code + tests and run an AI review loop, then revise from human comments.</p>
-      <div class="labels">
-        <span class="label" style="background: var(--code);">agent:code</span>
-        <span class="label" style="background: var(--code);">agent:fix</span>
-      </div>
+    <div class="card">
+      <h3>Move things</h3>
+      <p>Drag any node to reposition it. The new position is saved when you drop it.</p>
     </div>
-
-    <div class="gate"><span class="pill" style="background: var(--code); color:#fff;">needs-human-review</span> — PR ready; awaiting human review &amp; merge</div>
-  </div>
-
-  <h2>Status &amp; error labels</h2>
-  <p class="sub">The pipeline applies these automatically to surface problems.</p>
-  <div class="status-grid">
-    <div class="status-card">
-      <span class="label" style="background: var(--warn);">agent:cap-reached</span>
-      <p>The AI review loop hit its configured round cap without converging.</p>
+    <div class="card">
+      <h3>Delete</h3>
+      <p>Select a node or edge and press <kbd>Backspace</kbd> or <kbd>Delete</kbd>.</p>
     </div>
-    <div class="status-card">
-      <span class="label" style="background: var(--error);">tests-failing</span>
-      <p>Tests are failing on the pull request.</p>
+    <div class="card">
+      <h3>Undo / redo</h3>
+      <p><kbd>Ctrl/⌘</kbd>+<kbd>Z</kbd> to undo, <kbd>Ctrl/⌘</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> to redo.</p>
     </div>
-    <div class="status-card">
-      <span class="label" style="background: var(--error);">agent:failed</span>
-      <p>The agent pipeline run errored.</p>
+    <div class="card">
+      <h3>Pan &amp; zoom</h3>
+      <p>Scroll to zoom; use the on-canvas controls (bottom-left) to fit or reset the view.</p>
     </div>
   </div>
 
-  <h2>Driving it</h2>
-  <p class="sub">Open an issue describing an idea, then drive it with labels — or use
-    <code>/drive</code> in Claude Code. You never hand-edit
-    <code>scripts/build.sh</code> / <code>test.sh</code> / <code>deploy.sh</code>;
-    the agent writes them to match your stack.</p>
+  <h2><span class="n">3</span> Ask the AI to change the graph</h2>
+  <p class="sub">The chat bar runs along the bottom of the window. Type a request and press
+    <strong>Send</strong> — Claude reads your current graph and responds with changes that
+    apply instantly. It can <strong>add nodes</strong>, <strong>connect them with edges</strong>,
+    and <strong>rename existing nodes</strong>. Its text reply appears just above the chat bar.</p>
+  <div class="examples">
+    <div class="ex">
+      <div class="q">“Add a node called &quot;Database&quot; and connect Backend to it”</div>
+      <div class="a">→ a new Database node appears, wired to your Backend node</div>
+    </div>
+    <div class="ex">
+      <div class="q">“Rename the &quot;API&quot; node to &quot;Gateway&quot;”</div>
+      <div class="a">→ the existing node’s label updates in place</div>
+    </div>
+    <div class="ex">
+      <div class="q">“Add three nodes: Auth, Cache, Queue”</div>
+      <div class="a">→ three new nodes drop onto the canvas at once</div>
+    </div>
+  </div>
+  <p class="sub" style="margin-top:1.2rem">The AI chat needs <code class="inline">ANTHROPIC_API_KEY</code>
+    set on the backend. Without it, the chat bar returns an error but everything else keeps working.</p>
+
+  <h2><span class="n">4</span> Sessions &amp; saving</h2>
+  <div class="note">
+    <strong>Your work is saved automatically.</strong> Every change — by hand or by the AI —
+    persists to a session in the backend (SQLite). The page remembers your session in
+    <code class="inline">localStorage</code>, so reopening <code class="inline">localhost:5173</code>
+    reloads exactly where you left off.
+  </div>
 
   <footer>
-    Generated by <code>/polis:page</code> from <code>scripts/bootstrap-labels.sh</code>
-    and <code>polis.yml.example</code>. Pipeline backends, reviewers, and review profiles
-    are configurable in <code>polis.yml</code>.
+    Documentation for <a href="https://github.com/AnissL93/interactive-coding">interactive-coding</a>.
+    See the <a href="docs/overview.md">full README</a> for architecture and the REST API.
   </footer>
 </div>
 </body>

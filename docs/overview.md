@@ -22,6 +22,30 @@ Open http://localhost:5173. The canvas auto-loads the most recent session
 (`sessionId` is persisted in `localStorage`). Everything except AI chat works
 without an API key.
 
+## Using the app
+
+**The canvas** (top of the window):
+
+- **Add a node** — click **Add node** in the toolbar. A "New Node" appears at a random spot.
+- **Connect nodes** — drag from the handle on one node to another to draw an edge.
+- **Move a node** — drag it; the new position is saved when you drop it.
+- **Delete** — select a node or edge and press <kbd>Backspace</kbd> / <kbd>Delete</kbd>.
+- **Undo / redo** — <kbd>Ctrl/⌘</kbd>+<kbd>Z</kbd> and <kbd>Ctrl/⌘</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>.
+- **Pan / zoom / fit** — use the on-canvas controls (bottom-left) or scroll to zoom.
+
+**The AI co-pilot** (chat bar at the bottom — needs `ANTHROPIC_API_KEY`):
+
+Type a request in plain English and press **Send**. Claude reads the current graph and
+replies with changes that apply to the canvas live. It can add nodes, connect them with
+edges, and rename existing nodes. Examples:
+
+- `Add a node called "Database" and connect Backend to it`
+- `Rename the "API" node to "Gateway"`
+- `Add three nodes: Auth, Cache, Queue`
+
+The AI's text reply shows above the chat bar. Your changes — whether made by hand or by
+the AI — persist to the session automatically and reload when you reopen the page.
+
 ## Architecture
 
 | Layer | Stack | Notes |
@@ -58,7 +82,7 @@ Base URL `http://localhost:3001/api`.
 frontend/   Vite + React + React Flow SPA (canvas, chat panel, Zustand store)
 backend/    Express API, SQLite persistence, LLM gateway (llm/)
 docs/specs/ per-issue specifications (#3–#8)
-scripts/    Polis-generated build.sh / test.sh / deploy.sh
+scripts/    build.sh / test.sh / deploy.sh
 ```
 
 ## Testing
@@ -68,18 +92,3 @@ npm test                 # runs frontend (vitest) + backend (vitest) suites
 ```
 
 Backend chat tests mock the Anthropic SDK, so no API key is needed for CI.
-
-## Development with Polis
-
-This repo is built with [Polis](https://github.com/AnissL93/Polis) — an issue-driven,
-human-in-the-loop agent pipeline. Open an issue describing an idea, then drive it with
-labels (or `/drive` in Claude Code):
-
-| Add label | The agent… |
-|-----------|------------|
-| `agent:arch` / `agent:rearch` / `agent:decompose` | plan: architecture doc, then issues |
-| `agent:spec` / `agent:respec` | write / revise a spec |
-| `agent:code` / `agent:fix` | implement code + tests, run an AI review loop |
-
-You never hand-edit `scripts/build.sh` / `test.sh` / `deploy.sh` — the agent writes
-them to match your stack.
